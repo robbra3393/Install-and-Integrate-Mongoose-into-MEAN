@@ -2,9 +2,13 @@
 process.env.NODE_ENV = process.env.NODE_ENV || 'development';
 
 // Load the 'express' module
+const configureMongoose = require('./config/mongoose');
 const configureExpress = require('./config/express');
 
 // Create a new Express application instance
+const db = configureMongoose();
+
+//app
 const app = configureExpress();
 
 // Use the Express application instance to listen to the '3000' port
